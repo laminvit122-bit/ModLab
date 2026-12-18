@@ -1,336 +1,291 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1,
-        maximum-scale=1, user-scalable=no">
-
-    <meta name="theme-color" content="#0B1220">
-
-    <title>ModLab</title>
-
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080d1b">
+  <title>ModLab</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-<div id="app">
-
-    <!-- FIRST LAUNCH -->
-
-    <section id="warningScreen" class="screen">
-
-        <div class="logo">&lt; <span>_</span> &gt;</div>
-
-        <div class="eyebrow">MODLAB / WELCOME</div>
-
-        <h1>Перед началом</h1>
-
-        <p class="muted">
-            Создание игровых модификаций может нарушать
-            правила отдельных игр. Использование таких
-            модификаций может привести к ограничениям
-            или блокировке аккаунта.
-        </p>
-
-        <label class="check">
-            <input type="checkbox" id="accept">
-            <span>
-                Я ознакомился с предупреждением и принимаю
-                ответственность за использование созданных мной проектов.
-            </span>
-        </label>
-
-        <button class="primary full" id="continue">
-            Продолжить
-        </button>
-
-    </section>
-
-
-    <!-- HOME -->
-
-    <section id="homeScreen" class="screen hidden">
-
-        <header class="header">
-
-            <div class="brand">
-                <span class="brand-icon">&lt;_&gt;</span>
-                <b>ModLab</b>
-                <small>0.1</small>
-            </div>
-
-            <button class="icon-button" id="settings">
-                ⚙
-            </button>
-
-        </header>
-
-        <div class="hero">
-
-            <div class="eyebrow">
-                CREATIVE WORKSPACE
-            </div>
-
-            <h1>
-                Создавай свои
-                <span>интерфейсы</span>
-            </h1>
-
-            <p class="muted">
-                Твой собственный конструктор GUI и функций.
-            </p>
-
-            <button class="primary" id="createProject">
-                ＋ Создать проект
-            </button>
-
-        </div>
-
-        <div class="section-title">
-            <h2>Мои проекты</h2>
-            <span id="projectCount">0</span>
-        </div>
-
-        <div id="projects">
-
-            <div class="empty">
-                <div>▧</div>
-                <b>Пока нет проектов</b>
-                <p>Создай свой первый проект.</p>
-            </div>
-
-        </div>
-
-        <nav class="navigation">
-
-            <button class="active">⌂<small>Главная</small></button>
-            <button id="library">▦<small>Ассеты</small></button>
-            <button id="help">？<small>Помощь</small></button>
-
-        </nav>
-
-    </section>
-
-
-    <!-- EDITOR -->
-
-    <section id="editorScreen" class="screen hidden">
-
-        <header class="header editor-header">
-
-            <button class="icon-button" id="back">
-                ‹
-            </button>
-
-            <div class="project-title">
-                <b id="projectName">Project</b>
-                <small id="gameName">Demo Scene</small>
-            </div>
-
-            <button class="primary small" id="save">
-                Сохранить
-            </button>
-
-        </header>
-
-
-        <div class="tabs">
-
-            <button class="tab active" data-page="design">
-                Дизайн
-            </button>
-
-            <button class="tab" data-page="blocks">
-                Блоки
-            </button>
-
-            <button class="tab" data-page="code">
-                Код
-            </button>
-
-            <button class="tab" data-page="preview">
-                Опробовать
-            </button>
-
-        </div>
-
-
-        <!-- DESIGN -->
-
-        <div id="designPage" class="page">
-
-            <div class="tools">
-
-                <button data-add="text">T<small>Текст</small></button>
-
-                <button data-add="button">▰<small>Кнопка</small></button>
-
-                <button data-add="toggle">◉<small>Toggle</small></button>
-
-                <button data-add="slider">☷<small>Slider</small></button>
-
-                <button data-add="tab">▤<small>Вкладка</small></button>
-
-                <button id="addImage">＋<small>Картинка</small></button>
-
-                <input
-                    type="file"
-                    id="imageInput"
-                    accept="image/*"
-                    hidden
-                >
-
-            </div>
-
-
-            <div class="canvas-container">
-
-                <div class="canvas-label">
-                    GUI CANVAS
-                </div>
-
-                <div id="canvas">
-
-                    <div class="canvas-empty">
-                        Добавь первый элемент
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="properties">
-
-                <div class="section-title">
-                    <h3>Свойства элемента</h3>
-
-                    <button id="deleteElement">
-                        Удалить
-                    </button>
-                </div>
-
-                <div id="propertiesContent" class="muted">
-                    Выбери элемент на холсте.
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- VISUAL SCRIPTING -->
-
-        <div id="blocksPage" class="page hidden">
-
-            <div class="section-title">
-                <h2>Visual Scripting</h2>
-
-                <button class="primary small" id="addBlock">
-                    ＋ Блок
-                </button>
-            </div>
-
-            <p class="muted">
-                Создавай последовательности действий
-                для собственных тестовых сцен.
-            </p>
-
-            <div id="blockList"></div>
-
-        </div>
-
-
-        <!-- CODE -->
-
-        <div id="codePage" class="page hidden">
-
-            <div class="section-title">
-                <h2>Code Editor</h2>
-                <span>JavaScript</span>
-            </div>
-
-            <textarea
-                id="codeEditor"
-                spellcheck="false"
-                placeholder="// Твои заметки и код..."
-            ></textarea>
-
-            <p class="muted">
-                В этой версии редактор сохраняет код
-                как черновик. Выполнение пользовательского
-                кода пока не подключено.
-            </p>
-
-        </div>
-
-
-        <!-- PREVIEW -->
-
-        <div id="previewPage" class="page hidden">
-
-            <div class="section-title">
-                <h2>Предпросмотр</h2>
-
-                <button class="primary small" id="runPreview">
-                    ▶ Запустить
-                </button>
-
-            </div>
-
-            <div id="stage">
-
-                <div class="demo-object"></div>
-
-                <div class="demo-object second"></div>
-
-                <div id="previewGui">
-                    <b>MY MENU</b>
-                    <p>Твой интерфейс появится здесь.</p>
-                </div>
-
-                <div class="stage-label">
-                    MODLAB TEST SCENE
-                </div>
-
-            </div>
-
-            <div id="previewLog" class="log">
-                Предпросмотр ещё не запускался.
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- MODAL -->
-
-    <div id="modal" class="modal hidden">
-
-        <div class="modal-content">
-
-            <div class="section-title">
-                <h2 id="modalTitle">Создание проекта</h2>
-
-                <button id="closeModal">×</button>
-            </div>
-
-            <div id="modalBody"></div>
-
-        </div>
-
+  <!-- Предупреждение -->
+  <section id="warningScreen" class="screen warning-screen">
+    <div class="warning-card">
+      <div class="brand-mark">{_}</div>
+      <div class="eyebrow">MODLAB SECURITY</div>
+      <h1>Перед началом</h1>
+      <p>ModLab — конструктор интерфейсов и визуальных сценариев. Используй его только в собственных проектах и там, где модификации разрешены правилами игры.</p>
+      <div class="notice">
+        <span class="notice-icon">!</span>
+        <p>Некоторые сторонние модификации могут привести к ограничениям или блокировке игрового аккаунта. ModLab не обходит защиту игр и античиты.</p>
+      </div>
+      <label class="agree-row">
+        <input id="accept" type="checkbox">
+        <span>Я прочитал предупреждение и согласен с условиями.</span>
+      </label>
+      <button id="continue" class="button primary-button" disabled>Продолжить <span>→</span></button>
     </div>
+  </section>
 
+  <!-- Главный экран -->
+  <section id="homeScreen" class="screen hidden">
+    <header class="header home-header">
+      <div class="brand">
+        <div class="brand-mark small">{_}</div>
+        <div>
+          <strong>ModLab</strong>
+          <span>VISUAL MOD EDITOR</span>
+        </div>
+      </div>
+      <button id="settings" class="icon-button" aria-label="Настройки">⚙</button>
+    </header>
 
-    <div id="toast"></div>
+    <main class="home-content">
+      <div class="welcome-block">
+        <div class="eyebrow">ТВОЯ ТВОРЧЕСКАЯ СРЕДА</div>
+        <h1>Создавай.<br><span>Настраивай.</span> Проверяй.</h1>
+        <p>Создавай собственные игровые интерфейсы и визуальные сценарии.</p>
+      </div>
 
-</div>
+      <button id="createProject" class="create-project-card">
+        <span class="create-icon">＋</span>
+        <span class="create-text">
+          <strong>Новый проект</strong>
+          <small>Начать создание с нуля</small>
+        </span>
+        <span class="arrow">→</span>
+      </button>
 
-<script src="app.js"></script>
+      <div class="section-heading">
+        <div>
+          <h2>Мои проекты</h2>
+          <p>Твои сохранённые работы</p>
+        </div>
+        <span class="section-tag">LOCAL</span>
+      </div>
 
+      <div id="projects" class="projects-list">
+        <div class="empty-state">
+          <div class="empty-state-icon">▧</div>
+          <strong>Пока здесь пусто</strong>
+          <span>Создай первый проект — он появится здесь.</span>
+        </div>
+      </div>
+
+      <div class="home-shortcuts">
+        <button id="library" class="shortcut-card">
+          <span>▦</span><strong>Библиотека</strong><small>Ресурсы и элементы</small>
+        </button>
+        <button id="help" class="shortcut-card">
+          <span>ⓘ</span><strong>Помощь</strong><small>Как пользоваться ModLab</small>
+        </button>
+      </div>
+    </main>
+
+    <footer class="footer">MODLAB <span>•</span> CREATIVE TOOLKIT</footer>
+  </section>
+
+  <!-- Редактор -->
+  <section id="editorScreen" class="screen hidden">
+    <header class="header editor-header">
+      <div class="editor-heading">
+        <div class="brand-mark small">{_}</div>
+        <div>
+          <strong id="projectName">Мой проект</strong>
+          <span id="gameName">Редактор проекта</span>
+        </div>
+      </div>
+      <button id="save" class="save-button"><span>✓</span> Сохранить</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-page="designPage">◇ <span>Дизайн</span></button>
+      <button class="tab" data-page="blocksPage">▧ <span>Блоки</span></button>
+      <button class="tab" data-page="codePage">⌘ <span>Код</span></button>
+      <button class="tab" data-page="previewPage">▷ <span>Просмотр</span></button>
+    </nav>
+
+    <main class="editor-content">
+
+      <!-- Страница дизайна -->
+      <section id="designPage" class="page">
+        <div class="page-heading">
+          <div>
+            <h2>Конструктор интерфейса</h2>
+            <p>Добавляй элементы и настраивай их свойства.</p>
+          </div>
+        </div>
+
+        <div class="editor-layout">
+          <div class="panel">
+            <div class="panel-heading">
+              <strong>Элементы</strong>
+              <span class="panel-count">ADD</span>
+            </div>
+            <div class="element-grid">
+              <button class="element-button" data-add="text"><span>Ｔ</span>Текст</button>
+              <button class="element-button" data-add="button"><span>▱</span>Кнопка</button>
+              <button class="element-button" data-add="toggle"><span>◉</span>Переключатель</button>
+              <button class="element-button" data-add="slider"><span>☷</span>Ползунок</button>
+              <button class="element-button" data-add="tab"><span>▤</span>Вкладка</button>
+              <button class="element-button" data-add="image"><span>▧</span>Изображение</button>
+            </div>
+
+            <input id="imageInput" type="file" accept="image/*" hidden>
+            <button id="addImage" class="button secondary-button full-button">＋ Импортировать изображение</button>
+          </div>
+
+          <div class="panel canvas-panel">
+            <div class="panel-heading">
+              <strong>Рабочая область</strong>
+              <span class="live-indicator">● LIVE</span>
+            </div>
+            <div id="canvas" class="canvas">
+              <div class="canvas-placeholder">
+                <span>＋</span>
+                <strong>Твоя рабочая область</strong>
+                <small>Добавь элемент, чтобы начать</small>
+              </div>
+            </div>
+            <div class="canvas-caption">
+              <span>DESIGN CANVAS</span>
+              <span>PREVIEW</span>
+            </div>
+          </div>
+
+          <div class="panel properties-panel">
+            <div class="panel-heading">
+              <strong>Свойства элемента</strong>
+              <span class="panel-count">EDIT</span>
+            </div>
+            <div id="propertiesContent" class="properties-content">
+              <div class="properties-empty">
+                <span>◇</span>
+                <strong>Ничего не выбрано</strong>
+                <small>Выбери элемент на рабочей области, чтобы изменить его свойства.</small>
+              </div>
+            </div>
+            <button id="deleteElement" class="button danger-button full-button">Удалить элемент</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Страница блоков -->
+      <section id="blocksPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h2>Визуальное программирование</h2>
+            <p>Собирай логику проекта из блоков.</p>
+          </div>
+          <span class="section-tag">BLOCKS</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><strong>Доступные блоки</strong></div>
+          <div class="block-categories">
+            <div class="block-category">
+              <span class="category-dot blue"></span>
+              <div><strong>События</strong><small>Когда запускается действие</small></div>
+              <button class="mini-add" data-add-block="event">＋</button>
+            </div>
+            <div class="block-category">
+              <span class="category-dot purple"></span>
+              <div><strong>Интерфейс</strong><small>Изменение элементов GUI</small></div>
+              <button class="mini-add" data-add-block="interface">＋</button>
+            </div>
+            <div class="block-category">
+              <span class="category-dot cyan"></span>
+              <div><strong>Действия</strong><small>Выполнение команд проекта</small></div>
+              <button class="mini-add" data-add-block="action">＋</button>
+            </div>
+            <div class="block-category">
+              <span class="category-dot orange"></span>
+              <div><strong>Условия</strong><small>Проверка условий</small></div>
+              <button class="mini-add" data-add-block="condition">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel block-workspace">
+          <div class="panel-heading">
+            <strong>Моя логика</strong>
+            <span class="panel-count">WORKSPACE</span>
+          </div>
+          <div id="blockList" class="block-list">
+            <div class="empty-state compact-empty">
+              <div class="empty-state-icon">▧</div>
+              <strong>Пока нет блоков</strong>
+              <span>Добавь блок из категорий выше.</span>
+            </div>
+          </div>
+          <button id="addBlock" class="button secondary-button full-button">＋ Добавить блок</button>
+        </div>
+      </section>
+
+      <!-- Страница кода -->
+      <section id="codePage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h2>Редактор кода</h2>
+            <p>Черновик пользовательского сценария.</p>
+          </div>
+          <span class="section-tag">CODE</span>
+        </div>
+        <div class="panel code-panel">
+          <div class="code-toolbar">
+            <span class="code-language"><i></i> ModLab Script</span>
+            <span class="panel-count">EDITOR</span>
+          </div>
+          <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="// Здесь можно хранить текстовый черновик сценария проекта..."></textarea>
+          <p class="helper-text">Текст сохраняется в проекте как черновик. Он не выполняется как произвольный код игры.</p>
+        </div>
+      </section>
+
+      <!-- Страница предпросмотра -->
+      <section id="previewPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h2>Предпросмотр</h2>
+            <p>Проверь внешний вид своего интерфейса.</p>
+          </div>
+          <button id="runPreview" class="button primary-button small-button">▷ Запустить</button>
+        </div>
+        <div class="panel preview-panel">
+          <div class="panel-heading">
+            <strong>Тестовая сцена</strong>
+            <span class="live-indicator">● PREVIEW</span>
+          </div>
+          <div id="stage" class="stage">
+            <div id="previewGui" class="preview-gui">
+              <span class="preview-placeholder">Здесь появится твой интерфейс</span>
+            </div>
+          </div>
+          <div class="preview-console">
+            <div class="panel-heading"><strong>Журнал</strong></div>
+            <div id="previewLog" class="preview-log">Ожидание запуска предпросмотра...</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </section>
+
+  <!-- Модальное окно -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" aria-label="Закрыть">×</button>
+      <div class="modal-accent"></div>
+      <div id="modalTitle" class="modal-title">Окно</div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Уведомление -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
